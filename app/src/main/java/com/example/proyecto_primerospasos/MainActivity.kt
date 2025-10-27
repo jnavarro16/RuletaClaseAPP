@@ -78,5 +78,13 @@ fun RuletaApp() {
         Text(text = "Quedan ${numeros.size} numeros")
 
         Spacer(modifier = Modifier.height(16.dp))
+
+        //boton para reiniciar
+        OutlinedButton(onClick = {
+            numeros = (1..20).toList()
+            numSelec = null
+        }) {
+            Text("Reiniciar")
+        }
     }
 }
