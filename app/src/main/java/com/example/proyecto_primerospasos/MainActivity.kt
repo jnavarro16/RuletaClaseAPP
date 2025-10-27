@@ -41,7 +41,6 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-@Preview
 @Composable
 fun RuletaApp() {
     //lista de nums
@@ -94,5 +93,14 @@ fun RuletaApp() {
         }) {
             Text("Reiniciar")
         }
+    }
+}
+
+@Preview (showBackground = true)
+@Composable
+fun RuletaAppPreview()
+{
+    ProyectoPrimerosPasosTheme {
+        RuletaApp()
     }
 }
