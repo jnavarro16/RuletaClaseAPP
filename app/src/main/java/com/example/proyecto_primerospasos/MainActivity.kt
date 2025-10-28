@@ -21,8 +21,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.proyecto_primerospasos.ui.theme.ProyectoPrimerosPasosTheme
 
 class MainActivity : ComponentActivity() {
@@ -43,10 +45,14 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun RuletaApp() {
+    val listaNums = (1..20).toList()
+
     //lista de nums
-    var numeros by remember { mutableStateOf((1..20).toList()) }
+    var numRestantes by remember { mutableStateOf(listaNums) }
     //ultimo elegido
     var numSelec by remember { mutableStateOf<Int?>(null) }
+    //numeros que ya salieron
+    var numerosSalidos by remember { mutableStateOf(listOf<Int>()) }
 
     Column(
         modifier = Modifier
@@ -55,43 +61,46 @@ fun RuletaApp() {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text(text = "Ruleta de la Clase")
+        Text(text = "RULETA DE LA CLASE", fontSize = 25.sp, fontWeight = FontWeight.Bold)
         Spacer(modifier = Modifier.height(24.dp))
 
-        //mostramos el num seleccionado o 'Ninguno'
+        //mostramos el num seleccionado o nada
         Text(
-            text = "Número seleccionado: ${numSelec ?: "Ninguno"}"
+            text = "Número Seleccionado: ${numSelec ?: "-"}",
+            fontSize = 20.sp
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(50.dp))
 
         //boton que gira
         Button(
             onClick = {
-                if (numeros.isNotEmpty()) {
-                    val elegido = numeros.random()
+                if (numRestantes.isNotEmpty()) {
+                    val elegido = numRestantes.random()
                     numSelec = elegido
 
-                    numeros = numeros - elegido
+                    numRestantes = numRestantes - elegido
+                    numerosSalidos = numerosSalidos + elegido
                 }
             },
-            enabled = numeros.isNotEmpty()
+            enabled = numRestantes.isNotEmpty()
         ) {
-            Text("Girar Ruleta")
+            Text("Girar Ruleta", fontSize = 15.sp)
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(25.dp))
 
-        Text(text = "Quedan ${numeros.size} numeros")
+        Text(text = "Quedan ${numRestantes.size} numeros")
 
         Spacer(modifier = Modifier.height(16.dp))
 
         //boton para reiniciar
         OutlinedButton(onClick = {
-            numeros = (1..20).toList()
+            numRestantes = listaNums
+            numerosSalidos = emptyList()
             numSelec = null
         }) {
-            Text("Reiniciar")
+            Text("Reiniciar", fontSize = 15.sp)
         }
     }
 }
