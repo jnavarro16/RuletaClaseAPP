@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -62,11 +63,12 @@ fun RuletaApp() {
         verticalArrangement = Arrangement.Center
     ) {
         Text(text = "RULETA DE LA CLASE", fontSize = 25.sp, fontWeight = FontWeight.Bold)
-        Spacer(modifier = Modifier.height(24.dp))
+
+        Spacer(modifier = Modifier.height(35.dp))
 
         //mostramos el num seleccionado o nada
         Text(
-            text = "Número Seleccionado: ${numSelec ?: "-"}",
+            text = "Número Seleccionado: ' ${numSelec ?: "-"} '",
             fontSize = 20.sp
         )
 
@@ -85,14 +87,10 @@ fun RuletaApp() {
             },
             enabled = numRestantes.isNotEmpty()
         ) {
-            Text("Girar Ruleta", fontSize = 15.sp)
+            Text("GIRAR RULETA", fontSize = 15.sp)
         }
 
-        Spacer(modifier = Modifier.height(25.dp))
-
-        Text(text = "Quedan ${numRestantes.size} numeros")
-
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(30.dp))
 
         //boton para reiniciar
         OutlinedButton(onClick = {
@@ -102,13 +100,34 @@ fun RuletaApp() {
         }) {
             Text("Reiniciar", fontSize = 15.sp)
         }
+
+        Spacer(modifier = Modifier.height(40.dp))
+
+        //mostramos los nums ya salidos
+        if (numerosSalidos.isNotEmpty()) {
+            Text("Han salido los numeros: ", fontSize = 20.sp)
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Row(
+                modifier = Modifier.padding(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                numerosSalidos.forEach{
+                    Surface() {
+                        Text(
+                            text = "$it,",
+                            modifier = Modifier.padding(8.dp)
+                        )
+                    }
+                }
+            }
+        }
     }
 }
 
-@Preview (showBackground = true)
+@Preview(showBackground = true)
 @Composable
-fun RuletaAppPreview()
-{
+fun RuletaAppPreview() {
     ProyectoPrimerosPasosTheme {
         RuletaApp()
     }
